@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111020">
+<title>Beyond Borders AI — Virtual Companions</title>
+<style>
+:root {
+  --bg:#111020; --panel:#1c1a30; --muted:#aaa6c3;
+  --text:#fff; --accent:#a78bfa; --pink:#ec8bc8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+header {
+  height:76px; padding:0 7%; display:flex;
+  justify-content:space-between; align-items:center;
+  border-bottom:1px solid #ffffff15;
+}
+.logo {font-size:21px;font-weight:800;letter-spacing:-1px}
+.logo span {color:var(--accent)}
+nav {display:flex;gap:26px;align-items:center}
+nav a {color:#d5d1e5;text-decoration:none;font-size:14px}
+.btn {
+  border:0;border-radius:30px;padding:12px 22px;
+  background:linear-gradient(110deg,var(--accent),var(--pink));
+  color:#151225;font-weight:700;cursor:pointer;
+}
+.hero {
+  padding:85px 7% 75px; text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#57418b55,transparent 65%);
+}
+.tag {
+  display:inline-block;border:1px solid #a78bfa66;
+  color:#d8c8ff;padding:8px 15px;border-radius:30px;
+  font-size:12px;letter-spacing:1px;
+}
+h1 {font-size:clamp(38px,6vw,68px);line-height:1.08;
+  letter-spacing:-2px;max-width:850px;margin:25px auto}
+h1 span {color:#c5a7ff}
+.hero p {color:var(--muted);font-size:17px;line-height:1.7;
+  max-width:620px;margin:0 auto 28px}
+section {padding:55px 7%}
+.section-head {display:flex;justify-content:space-between;
+  align-items:end;margin-bottom:28px;gap:15px}
+h2 {font-size:30px;margin:0 0 9px}
+.section-head p {color:var(--muted);margin:0}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card {
+  background:var(--panel);border:1px solid #ffffff12;
+  border-radius:20px;overflow:hidden;transition:.2s;
+}
+.card:hover {transform:translateY(-5px);border-color:#a78bfa88}
+.portrait {height:260px;position:relative;overflow:hidden}
+.portrait img {width:100%;height:100%;object-fit:cover}
+.portrait .label {
+  position:absolute;bottom:12px;left:12px;
+  background:#111020cc;padding:7px 12px;
+  border-radius:20px;font-size:11px;
+}
+.card-info {padding:19px}
+.card-info h3 {margin:0 0 7px;font-size:21px}
+.card-info p {color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}
+.meta {font-size:12px;color:#c7b7f9;margin:12px 0}
+.card-info button {width:100%;margin-top:8px}
+.about {
+  background:#1a1830;border-radius:25px;padding:40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;
+}
+.about p {color:var(--muted);line-height:1.8}
+footer {padding:35px 7%;border-top:1px solid #ffffff15;
+  color:var(--muted);font-size:12px;text-align:center}
+.modal {
+  display:none;position:fixed;inset:0;background:#080712eF;
+  z-index:10;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show {display:flex}
+.chat {
+  width:100%;max-width:510px;height:min(690px,90vh);
+  background:#1c1a30;border:1px solid #ffffff20;
+  border-radius:20px;display:flex;flex-direction:column;overflow:hidden;
+}
+.chat-head {padding:17px;border-bottom:1px solid #ffffff18;
+  display:flex;align-items:center;justify-content:space-between}
+.chat-head strong {font-size:17px}
+.close {background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.messages {padding:18px;flex:1;overflow:auto;display:flex;
+  flex-direction:column;gap:13px}
+.msg {padding:12px 15px;border-radius:15px;max-width:85%;
+  font-size:14px;line-height:1.6}
+.bot {background:#302b4a;align-self:flex-start}
+.user {background:#7356b5;align-self:flex-end}
+.chat-tools {padding:13px;border-top:1px solid #ffffff18}
+.input-row {display:flex;gap:8px}
+.input-row input {flex:1;min-width:0;background:#111020;
+  border:1px solid #ffffff25;border-radius:25px;
+  padding:13px;color:white;outline:none}
+.icon-btn {border:0;border-radius:50%;width:44px;
+  background:#393252;color:white;font-size:18px;cursor:pointer}
+.notice {font-size:10px;color:#aaa6c3;margin-top:10px;text-align:center}
+@media(max-width:800px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .about {grid-template-columns:1fr}
+}
+@media(max-width:540px) {
+  header {padding:0 5%;height:65px}
+  nav a {display:none}
+  .hero {padding:65px 6%}
+  section {padding:40px 6%}
+  .grid {grid-template-columns:1fr}
+  .portrait {height:290px}
+  .section-head {align-items:start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Beyond Borders<span> AI</span></div>
+  <nav>
+    <a href="#companions">Companions</a>
+    <a href="#about">About</a>
+    <a href="#how">How it works</a>
+    <button class="btn" onclick="alert('Account creation coming soon.')">Sign in</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="tag">YOUR WORLD. YOUR CONVERSATIONS.</div>
+  <h1>Meet someone who is always ready to <span>listen.</span></h1>
+  <p>
+    Discover fictional AI companions with unique personalities
+    and voices. Talk, share thoughts and enjoy conversations
+    in your preferred language.
+  </p>
+  <button class="btn" onclick="document.getElementById('companions').scrollIntoView({behavior:'smooth'})">
+    Discover companions →
+  </button>
+</div>
+
+<section id="companions">
+  <div class="section-head">
+    <div>
+      <h2>Meet your companions</h2>
+      <p>Choose a personality and start a conversation.</p>
+    </div>
+  </div>
+  <div class="grid" id="characterGrid"></div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div>
+      <div class="tag">A NEW WAY TO CONNECT</div>
+      <h2 style="margin-top:20px">More than a chat.</h2>
+      <p>
+        Enjoy conversations with fictional AI characters.
+        Each companion has a distinct personality, conversational
+        style and voice experience.
+      </p>
+    </div>
+    <div id="how">
+      <h2>How it works</h2>
+      <p>01 — Choose your companion.</p>
+      <p>02 — Write or speak naturally.</p>
+      <p>03 — Listen to the voice response and continue your conversation.</p>
+      <p>04 — Return whenever you want to chat again.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Beyond Borders AI · Fictional AI characters, not real people.
+  <br><br>© 2026 Beyond Borders AI. All rights reserved.
+</footer>
+
+<div class="modal" id="chatModal">
+  <div class="chat">
+    <div class="chat-head">
+      <strong id="chatName">Companion</strong>
+      <button class="close" onclick="closeChat()">×</button>
+    </div>
+    <div class="messages" id="messages">
+      <div class="msg bot">Hello! I'm happy to meet you. What would you like to talk about?</div>
+    </div>
+    <div class="chat-tools">
+      <div class="input-row">
+        <button class="icon-btn" onclick="startVoice()" title="Speak">🎙</button>
+        <input id="messageInput" placeholder="Write your message..."
+          onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="icon-btn" onclick="sendMessage()">➤</button>
+      </div>
+      <div class="notice" id="voiceNotice">
+        Demonstration mode · Conversations are not yet connected to an AI service.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const characters = [
+ {name:"Emma",lang:"English · French",personality:"Warm, friendly and thoughtful.",
+  img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700",
+  greeting:"Hello! I'm Emma. It's lovely to meet you. How is your day going?",
+  voice:"en-US"},
+ {name:"Adam",lang:"English",personality:"Romantic, attentive and calm.",
+  img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700",
+  greeting:"Hey! I'm Adam. Tell me, what has been on your mind lately?",
+  voice:"en-US"},
+ {name:"Mika",lang:"English · Japanese",personality:"Curious, creative and cultured.",
+  img:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700",
+  greeting:"Hi! I'm Mika. I love discovering new ideas. What interests you?",
+  voice:"en-US"},
+ {name:"Gabriel",lang:"English · Spanish",personality:"Relaxed, humorous and sociable.",
+  img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700",
+  greeting:"Hola! I'm Gabriel. Ready for a good conversation?",
+  voice:"en-US"},
+ {name:"Sofia",lang:"English · Spanish",personality:"Positive, expressive and creative.",
+  img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700",
+  greeting:"Hello! I'm Sofia. Let's make this conversation interesting!",
+  voice:"en-US"},
+ {name:"Lucas",lang:"English · French",personality:"Intelligent, curious and funny.",
+  img:"https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=700",
+  greeting:"Hey there! I'm Lucas. What's something you've always wanted to discuss?",
+  voice:"en-US"}
+];
+
+let currentCharacter = null;
+
+function renderCharacters() {
+ const grid = document.getElementById("characterGrid");
+ characters.forEach((c,i) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="portrait">
+      <img src="${c.img}" alt="Fictional AI character ${c.name}" loading="lazy">
+      <div class="label">FICTIONAL AI CHARACTER</div>
+    </div>
+    <div class="card-info">
+      <h3>${c.name}</h3>
+      <p>${c.personality}</p>
+      <div class="meta">${c.lang}</div>
+      <button class="btn" onclick="openChat(${i})">Start conversation</button>
+    </div>`;
+  grid.appendChild(card);
+ });
+}
+
+function openChat(index) {
+ currentCharacter = characters[index];
+ document.getElementById("chatName").textContent = currentCharacter.name;
+ document.getElementById("messages").innerHTML =
+  `<div class="msg bot">${currentCharacter.greeting}</div>`;
+ document.getElementById("chatModal").classList.add("show");
+}
+
+function closeChat() {
+ document.getElementById("chatModal").classList.remove("show");
+ if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+function addMessage(text,type) {
+ const el = document.createElement("div");
+ el.className = "msg " + type;
+ el.textContent = text;
+ const messages = document.getElementById("messages");
+ messages.appendChild(el);
+ messages.scrollTop = messages.scrollHeight;
+}
+
+function sendMessage() {
+ const input = document.getElementById("messageInput");
+ const value = input.value.trim();
+ if (!value || !currentCharacter) return;
+ addMessage(value,"user");
+ input.value = "";
+ setTimeout(() => {
+  addMessage("Thanks for sharing that with me! I'm still in demonstration mode. My full AI conversation service will be connected in the next development stage.","bot");
+ },500);
+}
+
+function speak(text) {
+ if (!("speechSynthesis" in window)) {
+  alert("Speech synthesis is not supported by this browser.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = currentCharacter?.voice || "en-US";
+ speechSynthesis.speak(utterance);
+}
+
+function startVoice() {
+ const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (!Recognition) {
+  document.getElementById("voiceNotice").textContent =
+   "Voice recognition is not supported here. Try a compatible browser.";
+  return;
+ }
+ const recognition = new Recognition();
+ recognition.lang = currentCharacter?.voice || "en-US";
+ recognition.onresult = (event) => {
+  document.getElementById("messageInput").value =
+   event.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror = () => {
+  document.getElementById("voiceNotice").textContent =
+   "Microphone unavailable. Check your browser permissions.";
+ };
+ recognition.start();
+}
+
+renderCharacters();
+</script>
+</body>
+</html>
