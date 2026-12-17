@@ -25,7 +25,7 @@ export default {
     }
 
     try {
-      const { message, character } = await request.json();
+      const { message, character, history } = await request.json();
 
       if (!message || typeof message !== "string" || message.length > 4000) {
         return Response.json(
@@ -33,6 +33,20 @@ export default {
           { status: 400, headers: cors }
         );
       }
+
+      const previousMessages = Array.isArray(history)
+        ? history
+            .filter(item =>
+              item &&
+              ["user", "assistant"].includes(item.role) &&
+              typeof item.content === "string"
+            )
+            .slice(-20)
+            .map(item => ({
+              role: item.role,
+              content: item.content.slice(0, 4000)
+            }))
+        : [];
 
       const response = await fetch(
         "https://api.groq.com/openai/v1/chat/completions",
@@ -49,6 +63,7 @@ export default {
                 role: "system",
                 content: `You are ${character || "a friendly virtual companion"}, a fictional AI companion. Be warm, natural, engaging and respectful. Never claim to be a real human.`
               },
+              ...previousMessages,
               { role: "user", content: message }
             ],
             temperature: 0.8,
