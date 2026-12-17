@@ -253,13 +253,29 @@ function renderCharacters() {
  });
 }
 
+
 function openChat(index) {
  currentCharacter = characters[index];
- document.getElementById("chatName").textContent = currentCharacter.name;
- document.getElementById("messages").innerHTML =
-  `<div class="msg bot">${currentCharacter.greeting}</div>`;
+
+ document.getElementById("chatName").textContent =
+  currentCharacter.name;
+
+ const messages = document.getElementById("messages");
+ messages.innerHTML = "";
+
+ const history = conversationHistory[currentCharacter.name] || [];
+
+ if (history.length === 0) {
+  addMessage(currentCharacter.greeting, "bot");
+ } else {
+  history.forEach(item => {
+   addMessage(item.content, item.role === "user" ? "user" : "bot");
+  });
+ }
+
  document.getElementById("chatModal").classList.add("show");
 }
+
 
 function closeChat() {
  document.getElementById("chatModal").classList.remove("show");
