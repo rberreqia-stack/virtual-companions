@@ -276,6 +276,7 @@ function addMessage(text,type) {
 }
 
 
+
 async function sendMessage() {
  const input = document.getElementById("messageInput");
  const value = input.value.trim();
@@ -288,6 +289,12 @@ async function sendMessage() {
  const sendButton = document.getElementById("sendButton");
  if (sendButton) sendButton.disabled = true;
 
+ const characterName = currentCharacter.name;
+
+ if (!conversationHistory[characterName]) {
+  conversationHistory[characterName] = [];
+ }
+
  try {
   const response = await fetch("/api/chat", {
    method: "POST",
@@ -296,9 +303,37 @@ async function sendMessage() {
    },
    body: JSON.stringify({
     message: value,
-    character: currentCharacter.name
+    character: characterName,
+    history: conversationHistory[characterName]
    })
   });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+   throw new Error(data.error || "AI service unavailable");
+  }
+
+  conversationHistory[characterName].push(
+   { role: "user", content: value },
+   { role: "assistant", content: data.reply }
+  );
+
+  addMessage(data.reply, "bot");
+  speak(data.reply);
+
+ } catch (error) {
+  addMessage(
+   "Sorry, I couldn't connect right now. Please try again.",
+   "bot"
+  );
+  console.error(error);
+
+ } finally {
+  if (sendButton) sendButton.disabled = false;
+ }
+}
+
 
   const data = await response.json();
 
