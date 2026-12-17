@@ -232,7 +232,7 @@ const characters = [
 ];
 
 let currentCharacter = null;
-
+let conversationHistory = {};
 function renderCharacters() {
  const grid = document.getElementById("characterGrid");
  characters.forEach((c,i) => {
