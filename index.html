@@ -275,16 +275,52 @@ function addMessage(text,type) {
  messages.scrollTop = messages.scrollHeight;
 }
 
-function sendMessage() {
+
+async function sendMessage() {
  const input = document.getElementById("messageInput");
  const value = input.value.trim();
+
  if (!value || !currentCharacter) return;
- addMessage(value,"user");
+
+ addMessage(value, "user");
  input.value = "";
- setTimeout(() => {
-  addMessage("Thanks for sharing that with me! I'm still in demonstration mode. My full AI conversation service will be connected in the next development stage.","bot");
- },500);
+
+ const sendButton = document.getElementById("sendButton");
+ if (sendButton) sendButton.disabled = true;
+
+ try {
+  const response = await fetch("/api/chat", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({
+    message: value,
+    character: currentCharacter.name
+   })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+   throw new Error(data.error || "AI service unavailable");
+  }
+
+  addMessage(data.reply, "bot");
+  speak(data.reply);
+
+ } catch (error) {
+  addMessage(
+   "Sorry, I couldn't connect right now. Please try again.",
+   "bot"
+  );
+  console.error(error);
+
+ } finally {
+  if (sendButton) sendButton.disabled = false;
+ }
 }
+
 
 function speak(text) {
  if (!("speechSynthesis" in window)) {
