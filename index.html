@@ -367,7 +367,26 @@ async function sendMessage() {
    { role: "user", content: value },
    { role: "assistant", content: data.reply }
   );
+ if (supabaseUser) {
+    const { error } = await supabaseClient
+      .from("messages")
+      .insert([
+        {
+          user_id: supabaseUser.id,
+          character: characterName,
+          role: "user",
+          content: value
+        },
+        {
+          user_id: supabaseUser.id,
+          character: characterName,
+          role: "assistant",
+          content: data.reply
+        }
+      ]);
 
+    if (error) console.error("Save error:", error);
+  }
   addMessage(data.reply, "bot");
   speak(data.reply);
 
