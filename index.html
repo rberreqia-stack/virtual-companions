@@ -351,18 +351,6 @@ async function sendMessage() {
 }
 
 
- } catch (error) {
-  addMessage(
-   "Sorry, I couldn't connect right now. Please try again.",
-   "bot"
-  );
-  console.error(error);
-
- } finally {
-  if (sendButton) sendButton.disabled = false;
- }
-}
-
 
 function speak(text) {
  if (!("speechSynthesis" in window)) {
