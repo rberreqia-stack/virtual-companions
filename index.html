@@ -191,7 +191,7 @@ footer {padding:35px 7%;border-top:1px solid #ffffff15;
     </div>
     <div class="chat-tools">
       <div class="input-row">
-        <button class="icon-btn" onclick="startVoice()" title="Speak">🎙</button>
+        <button class="icon-btn" onclick="startVoice()" title="Speak">🎤</button>
         <input id="messageInput" placeholder="Write your message..."
           onkeydown="if(event.key==='Enter')sendMessage()">
         <button class="icon-btn" onclick="sendMessage()">➤</button>
@@ -237,15 +237,18 @@ let conversationHistory = {};
   const SUPABASE_URL = "https://knpguunkdliojidbdaev.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4bK5gnqfPCuzXz3HtgicAQ_BpKIKekl";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
 
 let supabaseUser = null;
 
 async function initSupabase() {
   try {
+    if (!supabaseClient) {
+  console.warn("Supabase library unavailable");
+  return;
+}
     const { data: { session } } =
       await supabaseClient.auth.getSession();
 
