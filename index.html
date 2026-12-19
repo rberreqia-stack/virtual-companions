@@ -351,15 +351,6 @@ async function sendMessage() {
 }
 
 
-  const data = await response.json();
-
-  if (!response.ok) {
-   throw new Error(data.error || "AI service unavailable");
-  }
-
-  addMessage(data.reply, "bot");
-  speak(data.reply);
-
  } catch (error) {
   addMessage(
    "Sorry, I couldn't connect right now. Please try again.",
