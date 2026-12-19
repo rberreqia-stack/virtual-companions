@@ -295,7 +295,24 @@ function openChat(index) {
 
  const messages = document.getElementById("messages");
  messages.innerHTML = "";
+if (supabaseUser) {
+  const { data, error } = await supabaseClient
+   .from("messages")
+   .select("role, content")
+   .eq("user_id", supabaseUser.id)
+   .eq("character", currentCharacter.name)
+   .order("created_at", { ascending: true });
 
+  if (error) {
+   console.error("Load error:", error);
+  } else {
+   conversationHistory[currentCharacter.name] =
+    data.map(item => ({
+     role: item.role,
+     content: item.content
+    }));
+  }
+ }
  const history = conversationHistory[currentCharacter.name] || [];
 
  if (history.length === 0) {
