@@ -203,7 +203,7 @@ footer {padding:35px 7%;border-top:1px solid #ffffff15;
   </div>
 </div>
 
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 const characters = [
  {name:"Emma",lang:"English · French",personality:"Warm, friendly and thoughtful.",
   img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700",
@@ -233,6 +233,39 @@ const characters = [
 
 let currentCharacter = null;
 let conversationHistory = {};
+  const SUPABASE_URL = "https://knpguunkdliojidbdaev.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4bK5gnqfPCuzXz3HtgicAQ_BpKIKekl";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let supabaseUser = null;
+
+async function initSupabase() {
+  try {
+    const { data: { session } } =
+      await supabaseClient.auth.getSession();
+
+    if (session) {
+      supabaseUser = session.user;
+    } else {
+      const { data, error } =
+        await supabaseClient.auth.signInAnonymously();
+
+      if (error) throw error;
+
+      supabaseUser = data.user;
+    }
+
+    console.log("Supabase connected");
+  } catch (error) {
+    console.error("Supabase connection error:", error);
+  }
+}
+
+initSupabase();
 function renderCharacters() {
  const grid = document.getElementById("characterGrid");
  characters.forEach((c,i) => {
